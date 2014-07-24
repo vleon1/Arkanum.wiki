@@ -1,3 +1,9 @@
 Welcome to the pyRcanum wiki!
 
-We need some info to be filled about arcanum [[binary data]] files.
+Binary data files we need documentation of:
+[[.mpc]]: found for example in: "GameData\data\Players"
+[[.sec]]:
+[[.mob]]:
+[[jmp]]:
+[[prp]]:
+[[tdf]]:
