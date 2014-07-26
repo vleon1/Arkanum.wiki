@@ -1,33 +1,33 @@
-interface\arial10font.art
-interface\ArialB12Font.ART
-interface\BookImagesFont.ART
-interface\BookmanOldBold18Font.ART
-interface\casablanca16font.art
-interface\CasablancaAntique30Font.ART
-interface\ClarendonBLK18Font.ART
-interface\Cloister18Font.ART
-interface\Comic12Font.ART
-interface\Courier10Font.ART
-interface\Elga12Font.ART
-interface\Euph30Font.ART
-interface\Flare12Font.ART
-interface\Flare14Font.ART
-interface\Garmond6Font.ART
-interface\Garmond8Font.ART
-interface\Garmond9Font.ART
-interface\Georgia30Font.ART
-interface\Icons17Font.ART
-interface\Icons32Font.ART
-interface\LatinXCN30Font.ART
-interface\morph15font.art
-interface\Morph30Font.ART
-interface\MPIconsFont.ART
-interface\NewsIconsFont.ART
-interface\NewTimes16Font.ART
-interface\Nick16Font.ART
-interface\Pepper20Font.ART
-interface\pork12font.art
-interface\rollerfont.art
-interface\Swiss921Font.ART
-interface\Zurich16Font.ART
-interface\Zurich20Font.ART
+* interface\arial10font.art
+* interface\ArialB12Font.ART
+* interface\BookImagesFont.ART
+* interface\BookmanOldBold18Font.ART
+* interface\casablanca16font.art
+* interface\CasablancaAntique30Font.ART
+* interface\ClarendonBLK18Font.ART
+* interface\Cloister18Font.ART
+* interface\Comic12Font.ART
+* interface\Courier10Font.ART
+* interface\Elga12Font.ART
+* interface\Euph30Font.ART
+* interface\Flare12Font.ART
+* interface\Flare14Font.ART
+* interface\Garmond6Font.ART
+* interface\Garmond8Font.ART
+* interface\Garmond9Font.ART
+* interface\Georgia30Font.ART
+* interface\Icons17Font.ART
+* interface\Icons32Font.ART
+* interface\LatinXCN30Font.ART
+* interface\morph15font.art
+* interface\Morph30Font.ART
+* interface\MPIconsFont.ART
+* interface\NewsIconsFont.ART
+* interface\NewTimes16Font.ART
+* interface\Nick16Font.ART
+* interface\Pepper20Font.ART
+* interface\pork12font.art
+* interface\rollerfont.art
+* interface\Swiss921Font.ART
+* interface\Zurich16Font.ART
+* interface\Zurich20Font.ART
