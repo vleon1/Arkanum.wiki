@@ -24,27 +24,67 @@ I have no idea what [map.sbf](#mapsbf) is used for, as only the main map has one
 
 The files [startloc.txt](#startloctxt) and [mapinfo.txt](#mapinfotxt) are text files and thus very easy to understand.
 
+## terrain.tdf
+
+8 bytes - I think this is a collection of flags, but there are only three variations in the game files, it information about how sector pointers are saved in this file. (sector pointers is what we call the data that is used to fetch sector data for sector that have no [*.sec](#sec) files)  
+The three  different values in this parameter can be:  
+0x03F8CCCCD - For no pointers (so all the [*.sec](#sec) should be present in this case)
+0x03F99999A - The pointers written as is
+0x13F99999A - compressed pointers
+
+8 bytes - An unsigned long long that contains the the number of sector rows (so when creating a 4x3 map, it will hold 4).
+
+8 bytes - An unsigned long long that contains the the number of sector cols (so when creating a 4x3 map, it will hold 3).
+
+8 bytes - An unsigned long long that contains the original terrain type that the map was created with, the type numbers can be found in the first section of **arcanum1.dat/terrain/terrain.mes**. (same as the first 4 bytes of [map.prp](#mapprp))  
+This value doesn't seem to be used anywhere, and in one case it is different from the one in [map.prp](#mapprp), but i assume this is a mistake.
+
+At this point if the file has no pointers then there will be no more data.
+
+In case of compressed pointers, it will contain sector cols compressed with zlib. before each col there will be a 4 byte unsigned integers specifying the length of the compressed data, and then the data itself.  
+The compression seems to be a bit pointless since we already use zlib to compress files inside the [[dat]]'s.
+
+Once pointer data is uncompressed, or if it was not compressed in the first place, then the data will just be an array 2 byte unsigned short's representing the sector pointers, ordered by cols (So it will be the first col adjusted to the second, etc..)
+
+The pointer is uses binary separation to hold the data it needs, the 16 bits are separated like this (I am showing this as big endian because it is easier when thinking about shifts, but remember that all number in Arcanum files are stored as little endians): FFFFFTTTTTMMMMII  
+**I**ndex - When the pointer points to a regular terrain (for example: green grasslands) first 2 bits will be used as a direct index to the relevant [*.sec](#sec) file in the relevant folder in **arcanum1.dat/terrain**. The index is used as if the sectors are stored as a one dimensional array sorted by rows (so 1 will go to the second row first col, and 2 to first row second col)  
+**M**ixed Index - When a mixed terrain is used (for example: green grasslands to water) the next 4 bits will serve as a very complex index for the sector. A dedicated paragraph for this index will follow.  
+**T**o terrain - The next 5 bits holds the terrain type number (from **arcanum1.dat/terrain/terrain.mes**) of the destination terrain, in case of "green grasslands to water" it will hold 2. in case of a single typed terrain the **From** and the **To** numbers will be the same.  
+**F**rom terrain - The last 5 bits holds the terrain type number of the origin terrain, in case of "green grasslands to water" it will hold 0.
+
+When dealing with a mixed terrain things get very complex. For each mix there are two folders, for example "green grasslands to water" and "water to green grasslands", and both of the variations of the **From** **To** numbers will use both folders to get their sectors from.  
+In addition, not all sectors contained in those folders are used, and when the sectors are used the index mapping is not direct.  
+To make my life easier i made an index to coordinates mapping. So each index has a row, col coordinates and a Boolean that indicates if it should use the map that fits its **From** **To** numbers or the inverse map. It looks like this:  
+00. This number is never used as an index
+01. (1, 0) uses the regular map
+02. (1, 2) uses the regular map
+03. (1, 1) uses the regular map
+04. (3, 2) uses the regular map
+05. (0, 0) uses the regular map
+06. (2, 2) uses the regular map
+07. (3, 0) uses the **inverse** map
+08. (3, 0) uses the regular map
+09. (2, 0) uses the regular map
+10. (0, 0) uses the **inverse** map
+11. (3, 2) uses the **inverse** map
+12. (3, 1) uses the regular map
+13. (1, 2) uses the **inverse** map
+14. (1, 0) uses the **inverse** map
+
+As an example to the last explanation, if your **From** value is 2 (Water) and your **To** value is 0 (green grassland) then an index of 4 will map into the sector that corresponds to row 3 and col 2 in the "water to green grasslands" terrain folder, 11 will map into the same coordinates but in the "green grasslands to water" terrain.
+
 ## map.prp
 
-4 bytes - An unsigned integer containing the original terrain type that the map was created with, the type numbers can be found in the first section of **arcanum1.dat/terrain/terrain.mes**
+4 bytes - An unsigned integer containing the original terrain type that the map was created with, the type numbers can be found in the first section of **arcanum1.dat/terrain/terrain.mes**  
+I don't know of anything that uses this value. and there is a copy in [terrain.tdf](#terraintdf) as well. 
 
 4 bytes - Some kind of a stamp, it doesn't seem to effect anything. different computers have different numbers and on some computers a restart could cause at least for part of the number to change.
 
-8 bytes - An unsigned long long that holds the total number of tiles in one map row (so if you created a 4x3 map, this should be 4*64 = 256)
+8 bytes - An unsigned long long that holds the total number of tiles in one map row (so if you created a 4x3 map, this should be 4*64 = 256)  
+Unless Arcanum supports different number of tiles per sectors, this number is redundant.
 
 8 bytes - An unsigned long long that holds the total number of tiles in one map column (so if you created a 4x3 map, this should be 3*64 = 192)
-
-## terrain.tdf
-
-8 bytes - I think this is a collection of flags, but there are only three variations in the game files, it contains the type of sector pointers that will follow after the header (more on that later).
-
-8 bytes - An unsigned long long that contains the the number of sector rows (WorldEd calls this number width), so when creating a 4x3 map, it will hold 4.
-
-8 bytes - An unsigned long long that contains the the number of sector columns (WorldEd calls this number height), so when creating a 4x3 map, it will hold 3.
-
-8 bytes - An unsigned long long that contains the original terrain type that the map was created with, the type numbers can be found in the first section of **arcanum1.dat/terrain/terrain.mes**. (same as the first 4 bytes of map.prp)  
-
-The next section depends on the first 8 bytes in the header, but it 
+Unless Arcanum supports different number of tiles per sectors, this number is redundant.
 
 ## sec
 
