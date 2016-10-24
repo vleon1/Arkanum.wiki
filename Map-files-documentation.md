@@ -1,6 +1,9 @@
 ## General Description
 
-An Arcanum map will consist of sectors spread over two axis (in WorldEd the terms **width** and **height** are used when creating a new map, and no names are used for the axis coordinates. We will use **rows** instead of **width** and **cols** (columns) instead of **height**, and for every set of coordinates the left one will be the **row** and the right one the **col** (column))
+An Arcanum map will consist of sectors spread over two axis.
+
+In WorldEd the terms **width** and **height** are used when creating a new map, and no names are used for the axis coordinates. We will use **rows** instead of **width** and **cols** (columns) instead of **height**, and for every set of coordinates the left one will be the **row** and the right one the **col** (column).
+
 Each sector consist of 64x64 tiles, and each tile also has inner coordinates for objects within (you can for example place a tree with its base located in several different locations inside a tile).
 
 This data is saved in the map's folder and is spread across several files.
