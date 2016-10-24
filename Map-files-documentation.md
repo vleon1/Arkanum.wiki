@@ -10,8 +10,8 @@ When a [[*.sec|sec]] file doesn't exist for one of the sectors, pointer data fro
 
 The [[terrain.tdf]] file in addition to default sector pointers has a header that contains useful map information, like the sectors geometry. I assume that tdf stands for **T**errain **D**e**f**inition.
 
-Another file that contains mostly redundant map data is [map.prp](#map.prp). The data there is mostly redundant because all the information that it contains and is used by Arcanum can be fetched from the header in [[terrain.tdf]].
-I assume that [map.prp](#map.prp) stands for map **pr**o**p**erties
+Another file that contains mostly redundant map data is [map.prp](#mapprp). The data there is mostly redundant because all the information that it contains and is used by Arcanum can be fetched from the header in [[terrain.tdf]].
+I assume that [map.prp](#mapprp) stands for map **pr**o**p**erties
 
 I assume that the [[*.mob|mob]] files contain data about critters and items, but i didn't get to the yet.
 
