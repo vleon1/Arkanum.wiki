@@ -13,13 +13,13 @@ The [terrain.tdf](#terraintdf) file in addition to default sector pointers has a
 Another file that contains mostly redundant map data is [map.prp](#mapprp). The data there is mostly redundant because all the information that it contains and is used by Arcanum can be fetched from the header in [terrain.tdf](#terraintdf).
 I assume that [map.prp](#mapprp) stands for map **pr**o**p**erties
 
-I assume that the [[*.mob|mob]] files contain data about critters and items, but i didn't get to the yet.
+I assume that the [*.mob](#mob) files contain data about critters and items, but i didn't get to the yet.
 
-I assume that the [[map.jmp]] defines **j**u**mp** points, but i didn't get to that yet either.
+I assume that the [map.jmp](#mapjmp) defines **j**u**mp** points, but i didn't get to that yet either.
 
-I have no idea what [[map.sbf]] is used for, as only the main map has one. i suspect that it contains some more special sector related data.
+I have no idea what [map.sbf](#mapsbf) is used for, as only the main map has one. i suspect that it contains some more special sector related data.
 
-the files startloc.txt and mapinfo.txt are text files and thus very easy to understand.
+the files [startloc.txt](#startloctxt) and [mapinfo.txt](#mapinfotxt) are text files and thus very easy to understand.
 
 ## map.prp
 
@@ -28,7 +28,7 @@ the files startloc.txt and mapinfo.txt are text files and thus very easy to unde
 8 bytes - An unsigned long long that holds the total number of tiles in one map row (so if you created a 4x3 map, this should be 4*64 = 256)
 8 bytes - An unsigned long long that holds the total number of tiles in one map column (so if you created a 4x3 map, this should be 3*64 = 192)
 
-### terrain.tdf
+## terrain.tdf
 
 Lets start with a general descriptions of how the map works.
 For every
@@ -40,4 +40,26 @@ For every
 
 The next section depends on the first 8 bytes in the header, but it 
 
+## sec
 
+Fill me
+
+## mob
+
+Fill me
+
+## map.jmp
+
+Fill me
+
+## map.sbf
+
+Fill me
+
+## startloc.txt
+
+Fill me
+
+## mapinfo.txt
+
+Fill me
