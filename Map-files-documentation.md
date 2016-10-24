@@ -1,3 +1,14 @@
+### General Description
+
+An arcanum map will consist of sectors spread over two axis, in WorldEd the terms **width** and **height** are used when creating a new map, and no names are used for the axis coordinates.
+We will use **rows** instead of **width** and **cols** (columns) instead of **height**, and for every set of coordinates the left one will be the **row** and the right one the **col** (column).
+Each sector consist of 64x64 tiles, and each tile also has inner coordinates for objects within (you can for example place a tree with its base located in several different locations inside a tile).
+
+This data is saved in the map's folder and is spread across several files.
+
+The *.[[sec]] files will contains most of the data of one sector in the map, it has an 64*64 array describing the tiles, a dynamic array for objects like trees, etc..
+When a *.[[sec]] file doesn't exist for one of the sectors, pointer data from the [[terrain.tdf]] file will contain the information needed to get the correct sector from one of the **arcanum1.dat/terrain/** folders.
+
 ### The Arcanum map format is relatively complex, every map created with WorldEd will start with two file:
 1. map.prp - I assume it stands for map properties, because that is generally what it contains
 2. terrain.tdf - I assume that tdf stands for **T**errain **D**e**F**inition.
