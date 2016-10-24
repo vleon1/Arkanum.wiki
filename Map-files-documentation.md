@@ -6,11 +6,11 @@ Each sector consist of 64x64 tiles, and each tile also has inner coordinates for
 This data is saved in the map's folder and is spread across several files.
 
 The [[*.sec|sec]] files will contains most of the data of one **sec**tor in the map, it has an 64*64 array describing the tiles, a dynamic array for objects like trees, etc..
-When a [[*.sec|sec]] file doesn't exist for one of the sectors, pointer data from the [[terrain.tdf]] file will contain the information needed to get the correct sector from one of the **arcanum1.dat/terrain/** folders.
+When a [[*.sec|sec]] file doesn't exist for one of the sectors, pointer data from the [terrain.tdf](terraintdf) file will contain the information needed to get the correct sector from one of the **arcanum1.dat/terrain/** folders.
 
-The [[terrain.tdf]] file in addition to default sector pointers has a header that contains useful map information, like the sectors geometry. I assume that tdf stands for **T**errain **D**e**f**inition.
+The [terrain.tdf](terraintdf) file in addition to default sector pointers has a header that contains useful map information, like the sectors geometry. I assume that tdf stands for **T**errain **D**e**f**inition.
 
-Another file that contains mostly redundant map data is [map.prp](#mapprp). The data there is mostly redundant because all the information that it contains and is used by Arcanum can be fetched from the header in [[terrain.tdf]].
+Another file that contains mostly redundant map data is [map.prp](#mapprp). The data there is mostly redundant because all the information that it contains and is used by Arcanum can be fetched from the header in [terrain.tdf](terraintdf).
 I assume that [map.prp](#mapprp) stands for map **pr**o**p**erties
 
 I assume that the [[*.mob|mob]] files contain data about critters and items, but i didn't get to the yet.
@@ -21,10 +21,6 @@ I have no idea what [[map.sbf]] is used for, as only the main map has one. i sus
 
 the files startloc.txt and mapinfo.txt are text files and thus very easy to understand.
 
-### The Arcanum map format is relatively complex, every map created with WorldEd will start with two file:
-1. map.prp - I assume it stands for map properties, because that is generally what it contains
-2. terrain.tdf - I assume that tdf stands for **T**errain **D**e**F**inition.
-
 ## map.prp
 
 4 bytes - An unsigned integer containing the original terrain type that the map was created with, the type numbers can be found in the first section of **arcanum1.dat/terrain/terrain.mes**
@@ -32,7 +28,7 @@ the files startloc.txt and mapinfo.txt are text files and thus very easy to unde
 8 bytes - An unsigned long long that holds the total number of tiles in one map row (so if you created a 4x3 map, this should be 4*64 = 256)
 8 bytes - An unsigned long long that holds the total number of tiles in one map column (so if you created a 4x3 map, this should be 3*64 = 192)
 
-### The terrain.tdf is a bit more complex:
+### terrain.tdf
 
 Lets start with a general descriptions of how the map works.
 For every
