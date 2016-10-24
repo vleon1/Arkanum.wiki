@@ -8,7 +8,7 @@ Each sector consist of 64x64 tiles, and each tile also has inner coordinates for
 
 This data is saved in the map's folder and is spread across several files.
 
-The [*.sec](#sec) files will contains most of the data of one **sec**tor in the map, it has an 64*64 array describing the tiles, a dynamic array for objects like trees, etc..
+The [*.sec](#sec) files will contains most of the data of one **sec**tor in the map, it has an 64\*64 array describing the tiles, a dynamic array for objects like trees, etc..
 When a [*.sec](#sec) file doesn't exist for one of the sectors, pointer data from the [terrain.tdf](#terraintdf) file will contain the information needed to get the correct sector from one of the **arcanum1.dat/terrain/** folders.
 
 The [terrain.tdf](#terraintdf) file in addition to default sector pointers has a header that contains useful map information, like the sectors geometry. I assume that tdf stands for **T**errain **D**e**f**inition.
