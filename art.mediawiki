@@ -1,7 +1,9 @@
 critter: 0,2
+
 monster: 0,2
-unique_npc: 0,1,2 ; Suspect that should be unique_npc\hmmbs\hmmbsxaz.ART should be type 0.
-				  ; and that unique_npc\ghmst is in the wrong folder (Its prestong Radcliffe corpse..). perhaps scenery?
+
+unique_npc: 0,1,2 ; I Suspect that should be unique_npc\hmmbs\hmmbsxaz.ART should be type 0.
+				  ; and that unique_npc\ghmst is in the wrong folder (Its preston Radcliffe's corpse..). perhaps scenery?
 
 
 
