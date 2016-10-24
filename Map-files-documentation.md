@@ -22,7 +22,7 @@ I assume that the [map.jmp](#mapjmp) defines **j**u**mp** points, but i didn't g
 
 I have no idea what [map.sbf](#mapsbf) is used for, as only the main map has one. i suspect that it contains some more special sector related data.
 
-the files [startloc.txt](#startloctxt) and [mapinfo.txt](#mapinfotxt) are text files and thus very easy to understand.
+The files [startloc.txt](#startloctxt) and [mapinfo.txt](#mapinfotxt) are text files and thus very easy to understand.
 
 ## map.prp
 
