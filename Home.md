@@ -1,10 +1,13 @@
-Welcome to the Arkanum wiki!
+## Welcome to the Arkanum wiki!
 
-[[Map files documentation]]
+### Files Documentation:
+* [[Map files documentation]] (map.prp, terrain.tdf, *.sec, etc..)
+* [[dat]] files
+* [[art]] files.
+* [[mpc]]: found for example in: "GameData\data\Players"
 
-Binary data files we need documentation of:
-[[dat]]
-[[art]] files.
-[[mpc]]: found for example in: "GameData\data\Players"
+### Other stuff:
+* [[Fonts List]]
 
-[[Fonts List]]
+
+
