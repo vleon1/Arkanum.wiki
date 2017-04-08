@@ -88,7 +88,22 @@ Unless Arcanum supports different number of tiles per sectors, this number is re
 
 ## sec
 
+4 bytes - An unsigned long that holds the number of lights in the following array.
+
+24 bytes per light - Unknown format
+
+4096 bytes - An array of 64 by 64 tiles .
+
+1024 bytes - An array of 16 by 16 roofs.
+
+4 bytes - An unsigned integer that represents the format of the following information.
+
 Fill me
+
+Unknown bytes - A list of objects.
+
+4 bytes - An unsigned integer that represents the number of objects in the former list.
+
 
 ## mob
 
@@ -102,7 +117,7 @@ Fill me
 
 This file holds an array of sector coordinates, which are blocked on the world map.
 
-8 bytes - Number of sectors in the array.
+4 bytes - An unsigned integer that holds the number of sectors in the array.
 
 8 bytes per sector - The coordinates per sector are stored as single unsigned long long, but this long long can be split up into two values. Both coordinates are stored in 24 bits, the last 16 bits of the long long are presumably unused.
 
