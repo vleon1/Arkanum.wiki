@@ -20,7 +20,7 @@ I assume that the [*.mob](#mob) files contain data about critters and items, but
 
 I assume that the [map.jmp](#mapjmp) defines **j**u**mp** points, but i didn't get to that yet either.
 
-I have no idea what [map.sbf](#mapsbf) is used for, as only the main map has one. i suspect that it contains some more special sector related data.
+The [map.sbf](#mapsbf) is a **f**ile used for storing **s**ectors that are **b**locked on the world map, therefore only the main map has one. 
 
 The files [startloc.txt](#startloctxt) and [mapinfo.txt](#mapinfotxt) are text files and thus very easy to understand.
 
@@ -100,7 +100,11 @@ Fill me
 
 ## map.sbf
 
-Fill me
+This file holds an array of sector coordinates, which are blocked on the world map.
+
+8 bytes - Number of sectors in the array.
+
+8 bytes per sector - The coordinates per sector are stored as single unsigned long long, but this long long can be split up into two values. Both coordinates are stored in 24 bits, the last 16 bits of the long long are presumably unused.
 
 ## startloc.txt
 
