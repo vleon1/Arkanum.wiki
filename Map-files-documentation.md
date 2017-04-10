@@ -28,9 +28,9 @@ The files [startloc.txt](#startloctxt) and [mapinfo.txt](#mapinfotxt) are text f
 
 8 bytes - I think this is a collection of flags, but there are only three variations in the game files, it information about how sector pointers are saved in this file. (sector pointers is what we call the data that is used to fetch sector data for sector that have no [*.sec](#sec) files)  
 The three  different values in this parameter can be:  
-0x03F8CCCCD - For no pointers (so all the [*.sec](#sec) should be present in this case)
-0x03F99999A - The pointers written as is
-0x13F99999A - compressed pointers
+* 0x03F8CCCCD - For no pointers (so all the [*.sec](#sec) should be present in this case)
+* 0x03F99999A - The pointers written as is
+* 0x13F99999A - compressed pointers
 
 8 bytes - An unsigned long long that contains the the number of sector rows (so when creating a 4x3 map, it will hold 4).
 
@@ -92,20 +92,42 @@ Unless Arcanum supports different number of tiles per sectors, this number is re
 
 24 bytes per light - Unknown format
 
-4096 bytes - An array of 64 by 64 tiles .
+4096 bytes - An array of 64 by 64 tiles.
 
 1024 bytes - An array of 16 by 16 roofs.
 
-4 bytes - An unsigned integer that represents the format of the following information.
+4 bytes - An unsigned integer that represents the extensiveness of the following information. The possible values are: 0x00AA0000, 0x00AA0001, 0x00AA0002, 0x00AA0003, and 0x00AA0004. The higher the value there more information is included. Furthermore a higher value always includes all the information of a lower value. Following is a list of included information and the minimum value required for this information to be included. 
 
-Fill me
+At least 0x00AA0001:
+* 4 bytes - An unsigned integer that stands for the number of script tiles that follow.
+* 24 bytes per script tile - 4 bytes (unknown), 2 bytes (index of tile in sector), 2 bytes (unknown), 4 bytes (flags), 4 bytes (counters), 4 bytes (id), 4 bytes (unknown)
 
-Unknown bytes - A list of objects.
+At least 0x00AA0002:
+* 4 bytes - Sector script flags
+* 4 bytes - Sector script counters
+* 4 bytes - Sector script id
+
+At least 0x00AA0003:
+* 4 bytes - An unsigned integer equal to the town map id.
+* 4 bytes - A signed integer that represents the aptitude adjustment. (Magick positive, technology negative)
+* 4 bytes - An unsigned integer that holds the light scheme id.
+* 4 bytes - Unknown (always zero)
+* 4 bytes - An unsigned integer that stands for the music id
+* 4 bytes - An unsigne integer that stands for the ambient sound id.
+
+At least 0x00AA0004:
+* 4096 bits - Blocked tile information - each bit represents a single tile, if it is 1 the tile is blocked. But, this does not mean a tile is not blocked if it is 0. Blocking objects, or the tile type still block the tile even if the value in this array is 0.
+
+Unknown bytes - A list of objects. The format for each is the same as in [*.mob](#mob) files.
 
 4 bytes - An unsigned integer that represents the number of objects in the former list.
 
 
 ## mob
+
+Not only is this format shared by non-mobile objects in sector files, proto files also are stored in this format.
+
+2 bytes - Object file format. This is an unsigned short and must be equal to 119. The original game does not parse any other object file formats.
 
 Fill me
 
