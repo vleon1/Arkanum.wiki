@@ -3,9 +3,9 @@
 Script files (`.scr`) are used inside the Arcanum engine to execute a series of action to manipulate the game state. This page documents the structure of script files.
 
 ## Structure
-A script file is made up out of a [header](#Header) and an array of [lines](#Line).
+A script file is made up out of a [header](#header) and an array of [lines](#line).
 * The header contains basic information about the script such as a description and the number of lines. 
-* Each script line defines a [condition](#Condition) and a pair of [actions](#Action). On the execution of every line exactly one of the actions is executed based on the evaluation of the condition.
+* Each script line defines a [condition](#condition) and a pair of [actions](#action). On the execution of every line exactly one of the actions is executed based on the evaluation of the condition.
 
 ## Header
 The script header provides information about the script and holds local variables. The size of the header is always 64 bytes.
@@ -41,11 +41,11 @@ The remaining bits are presumably unused.
 
 ## Line
 A script line defines the action the script takes. A line is made up out of three parts:
-* A [condition](#Condition) that is evaluated during runtime to either true or false.
-* An [action](#Action) that will be executed if the condition is evaluated to true.
+* A [condition](#condition) that is evaluated during runtime to either true or false.
+* An [action](#action) that will be executed if the condition is evaluated to true.
 * Another action that will be executed if the condition is evaluated to false.
 
-Based on the type of a condition or action [parameters](#Parameter) will be parsed from the line.
+Based on the type of a condition or action [parameters](#parameter) will be parsed from the line.
 
 The format of a script line is:
 ```c
@@ -65,21 +65,21 @@ struct ScriptLine
 ### Action
 A script action is a single instruction that manipulates the game state. 
 
-Each action has a specified set of [parameters](#Parameter). An action is simply represented by a single `unsigned int`.
+Each action has a specified set of [parameters](#parameter). An action is simply represented by a single `unsigned int`.
 
 In the Arcanum game there are 142 defined actions. Desriptions can be found in the `data/semes/action.mes` file of the game.
 
 ### Condition
-A script condition is a type of branch behaviour that is put on a script [line](#Line).
+A script condition is a type of branch behaviour that is put on a script [line](#line).
 
-A condition evaluates either to true or false, and based on the result one of the two [actions](#Action) attached to the line will be called. Like an action, a condition is represented by a single `unsigned int` and has a specified set of [parameters](#Parameter).
+A condition evaluates either to true or false, and based on the result one of the two [actions](#action) attached to the line will be called. Like an action, a condition is represented by a single `unsigned int` and has a specified set of [parameters](#parameter).
 
 In the Arcanum game there are 52 defined conditions. Desriptions can be found in the `data/semes/condition.mes` file of the game.
 
 ### Parameter
-A script parameter is a constant, global- or local variable which are used by script [actions](#Action) and [conditions](#Condition).
+A script parameter is a constant, global- or local variable which are used by script [actions](#action) and [conditions](#condition).
 
-There are two different main types of parameters: [objects](#Object) and [numbers](#Number).
+There are two different main types of parameters: [objects](#object) and [numbers](#number).
 Both kinds of parameters are defined by a type (`unsigned char`) and a value (union of 4 bytes).
 ```c
 struct Parameter
