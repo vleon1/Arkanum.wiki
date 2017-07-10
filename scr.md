@@ -20,10 +20,12 @@ struct ScriptHeader
     unsigned int script_flags;     // script options
     unsigned int n_lines;          // number of lines in the script
     unsigned int n_lines_ceil;     // divisible by 10
-    unsigned char[4] unknown;      // currently unknown data
+    unsigned int stamp;            // stamp;
 }
 ```
-The `n_lines_ceil` member is (presumably) the historical maximum of `n_lines` rounded up to tens.
+#### Notes:
+* The `n_lines_ceil` member is (presumably) the historical maximum of `n_lines` rounded up to tens.
+* The `stamp` member is some sort of stamp that seems to serve no function,
 
 The script flags are defined like this:
 ```c
