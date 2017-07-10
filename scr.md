@@ -19,9 +19,12 @@ struct ScriptHeader
     unsigned char[40] description; // description of the script, zero terminated
     unsigned int script_flags;     // script options
     unsigned int n_lines;          // number of lines in the script
-    unsigned char[8] unknown;      // currently unknown data
+    unsigned int n_lines_ceil;     // divisible by 10
+    unsigned char[4] unknown;      // currently unknown data
 }
 ```
+The `n_lines_ceil` member is (presumably) the historical maximum of `n_lines` rounded up to tens.
+
 The script flags are defined like this:
 ```c
 enum
